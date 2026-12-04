@@ -180,3 +180,47 @@ complete checkpoint in `ckpt/` for offline evaluation.
 ## License
 
 This project is released under the [MIT License](LICENSE).
+
+## Rebuttal
+
+### Additional baseline comparison
+
+Table 1 with one additional row for the DNN baseline retrained with our
+frequency-aware ANC loss. All values are in dB. The score is `S = NR − RB`.
+
+<table>
+<thead>
+<tr><th rowspan="2">Method</th><th colspan="4">Seen paths</th><th colspan="4">Unseen paths</th></tr>
+<tr><th>NR ↑</th><th>RB ↓</th><th>NMSE ↓</th><th>S ↑</th><th>NR ↑</th><th>RB ↓</th><th>NMSE ↓</th><th>S ↑</th></tr>
+</thead>
+<tbody>
+<tr><td>Baseline</td><td align="right">6.47</td><td align="right">14.45</td><td align="right">-11.46</td><td align="right">-7.98</td><td align="right">3.76</td><td align="right">11.44</td><td align="right">-7.69</td><td align="right">-7.68</td></tr>
+<tr><td><strong>Baseline (frequency-aware loss)</strong></td><td align="right">13.22</td><td align="right">1.70</td><td align="right">-14.26</td><td align="right">11.51</td><td align="right">6.79</td><td align="right"><strong>1.78</strong></td><td align="right">-8.66</td><td align="right">5.01</td></tr>
+<tr><td>WaveNet</td><td align="right">14.06</td><td align="right"><strong>1.39</strong></td><td align="right">-13.31</td><td align="right">12.67</td><td align="right">7.16</td><td align="right"><strong>1.78</strong></td><td align="right">-8.45</td><td align="right">5.38</td></tr>
+<tr><td>MoE branch</td><td align="right"><strong>28.03</strong></td><td align="right">2.06</td><td align="right"><strong>-14.84</strong></td><td align="right"><strong>25.97</strong></td><td align="right">9.39</td><td align="right">10.76</td><td align="right">-5.72</td><td align="right">-1.37</td></tr>
+<tr><td>Feedforward-only</td><td align="right">12.41</td><td align="right">3.84</td><td align="right">-10.67</td><td align="right">8.58</td><td align="right">8.93</td><td align="right">3.10</td><td align="right">-8.27</td><td align="right">5.82</td></tr>
+<tr><td>Proposed model</td><td align="right">19.53</td><td align="right">2.10</td><td align="right">-14.54</td><td align="right">17.44</td><td align="right"><strong>14.57</strong></td><td align="right">6.47</td><td align="right"><strong>-10.76</strong></td><td align="right"><strong>8.10</strong></td></tr>
+</tbody>
+</table>
+
+### Closed-loop step disturbance analysis
+
+We used the first 5 s of the Table 1 clips for held-out paths 9 and 10 at
+48 kHz. The reference recording (`NOISE/车载.wav`) starts at 20 s and 25 s,
+respectively. Each clip uses its corresponding primary disturbance and
+measured secondary path. With the reference fixed, we added a one-second
+step at the simulated error microphone at the start of a gating frame.
+The step amplitude was twice the pre-step disturbance RMS.
+
+Blue and red show the residual levels without and with the step, relative to
+the pre-step disturbance RMS. After step removal, the 20 ms RMS difference
+between paired residuals fell below 5% of its peak and stayed there.
+Recovery took 292 ms on path 9 and 406 ms on path 10.
+
+**Full 5 s** (20 ms RMS for display).
+
+![Five-second step disturbance responses for held-out paths 9 and 10](assets/figures/rebuttal/closed_loop_step_response.png)
+
+**2.5–3.5 s zoom** (12 ms RMS for display).
+
+![Zoomed residual levels around step removal for held-out paths 9 and 10](assets/figures/rebuttal/closed_loop_step_response_zoom.png)
